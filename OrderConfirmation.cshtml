@@ -1,0 +1,25 @@
+﻿@model Brookies.Models.Order
+
+@{
+    ViewData["Title"] = "Order Confirmation";
+}
+
+<div class="container mt-5 text-center border p-4 rounded shadow-sm">
+    <h2 style="color: #C71585;">Order Placed Successfully</h2>
+    <p style="font-size: 1.2rem; color: #555;">
+        Thank you, @Model.CustomerName! We will contact you at @Model.CustomerPhone soon.
+    </p>
+
+    <h4>Order Summary</h4>
+    <div class="border p-3 rounded">
+        <ul class="list-group">
+            @foreach (var item in Model.CartItems)
+            {
+                <li class="list-group-item">@item.ProductName - Rs @item.Price (x @item.Quantity)</li>
+            }
+        </ul>
+        <h5 class="mt-3 text-end"><strong>Total: Rs @Model.TotalAmount</strong></h5>
+    </div>
+
+    <a href="@Url.Action("Index", "Home")" class="btn btn-success">Return to Home</a>
+</div>

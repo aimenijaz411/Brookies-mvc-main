@@ -1,0 +1,101 @@
+﻿@model IEnumerable<Brookies.Models.Product>
+
+@{
+    ViewData["Title"] = "Products";
+}
+
+<style>
+    .products-title {
+        font-family: 'Playfair Display', serif;
+        font-weight: 700;
+        font-size: 2.8rem;
+        text-align: center;
+        color: #bf005a;
+        margin-top: 40px;
+        margin-bottom: 40px;
+    }
+
+    .card {
+        border-radius: 18px;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+        border: none;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(191, 0, 90, 0.3);
+        }
+
+    .card-img-top {
+        border-top-left-radius: 18px;
+        border-top-right-radius: 18px;
+        height: 200px;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+
+    .card:hover .card-img-top {
+        transform: scale(1.05);
+    }
+
+    .card-body {
+        text-align: center;
+        padding: 20px;
+    }
+
+    .card-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.3rem;
+        margin-bottom: 10px;
+        color: #582536;
+        font-weight: 600;
+    }
+
+    .card-text {
+        font-weight: 500;
+        font-size: 1.1rem;
+        color: #bf005a;
+        margin-bottom: 15px;
+    }
+
+    .btn-addcart {
+        background-color: #bf005a;
+        border: none;
+        color: #fff;
+        padding: 10px 28px;
+        font-weight: 600;
+        border-radius: 25px;
+        transition: background-color 0.3s ease;
+    }
+
+        .btn-addcart:hover {
+            background-color: #9e0048;
+        }
+</style>
+
+<div class="container mt-5">
+    <h2 class="products-title">Our Delicious Bakery Items</h2>
+    <div class="row">
+        @foreach (var product in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="@product.ImageUrl" alt="@product.ProductName" class="card-img-top" />
+                    <div class="card-body">
+                        <h5 class="card-title">@product.ProductName</h5>
+                        <p class="card-text">Rs @product.Price</p>
+                        <a asp-controller="Cart"
+                           asp-action="AddToCart"
+                           asp-route-productId="@product.ProductID"
+                           asp-route-productName="@product.ProductName"
+                           asp-route-price="@product.Price"
+                           asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)"
+                           class="btn btn-addcart">Add to Cart</a>
+
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
